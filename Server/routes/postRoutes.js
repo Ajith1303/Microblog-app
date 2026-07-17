@@ -10,6 +10,8 @@ const {
   getFeedPosts,
   likePost,
   unlikePost,
+  deletePost,
+  getUserPosts,
 } = require("../controllers/postController");
 
 const authMiddleware = require(
@@ -24,6 +26,11 @@ router.post(
 );
 
 router.get("/", getPosts);
+
+router.get(
+  "/user/:userId",
+  getUserPosts
+); 
 
 router.get(
   "/feed",
@@ -42,5 +49,12 @@ router.post(
   authMiddleware,
   unlikePost
 );
+
+
+router.delete(
+  "/:id",
+  authMiddleware,
+  deletePost
+); 
 
 module.exports = router;
