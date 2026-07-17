@@ -20,7 +20,7 @@ function Navbar() {
           className="text-2xl font-bold cursor-pointer"
           onClick={() => navigate("/")}
         >
-          MicroBlog 🚀
+          MicroBlog 
         </h1>
 
         <div className="flex gap-3">

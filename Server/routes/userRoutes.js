@@ -8,9 +8,16 @@ const {
   unfollowUser,
   getUserProfile,
   getAllUsers,
+  updateProfile,
 } = require("../controllers/userController");
 
 router.get("/", getAllUsers);
+
+router.put(
+  "/update",
+  authMiddleware,
+  updateProfile
+);
 
 router.post(
   "/follow/:id",
